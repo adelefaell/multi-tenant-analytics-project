@@ -1,5 +1,4 @@
 export const QueryKeys = {
-  Test: {
-    All: () => ["TEST"],
-  },
-}
+  Analytics: () => ["analytics"],
+  AnalyticsTenant: (tenantId: string) => ["analytics", tenantId],
+} as const
