@@ -1,43 +1,42 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { useCallback } from "react"
 
-import { QueryKeys } from "~/utils/query-keys"
-
 import type { AnalyticsRow } from "../types"
 import { generateMockData } from "../utils/mock-data"
+import { QueryKeys } from "../utils/query-keys"
 
-const delay = (ms: number, signal?: AbortSignal) =>
-  new Promise((resolve, reject) => {
-    const timer = setTimeout(resolve, ms)
-    signal?.addEventListener("abort", () => {
+// Simulates a slow network fetch with abort support
+// _tenantId would be used to build the real API URL (e.g. /api/${_tenantId}/analytics)
+function fetchAnalytics(
+  _tenantId: string,
+  signal: AbortSignal,
+): Promise<AnalyticsRow[]> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => resolve(generateMockData(10000)), 1200)
+    signal.addEventListener("abort", () => {
       clearTimeout(timer)
       reject(new DOMException("Aborted", "AbortError"))
     })
   })
+}
 
-export const useAnalyticsData = (tenantId: string) => {
+export function useAnalyticsData(tenantId: string) {
   const queryClient = useQueryClient()
 
   const query = useQuery<AnalyticsRow[]>({
     queryKey: QueryKeys.AnalyticsTenant(tenantId),
-    queryFn: async ({ signal }) => {
-      await delay(1200, signal)
-      return generateMockData(10000)
-    },
+    queryFn: ({ signal }) => fetchAnalytics(tenantId, signal),
     staleTime: Infinity,
   })
 
-  const patchRowData = useCallback(
-    (updatedRow: { id: string; revenue: number; users: number }) => {
+  const patchRow = useCallback(
+    (update: { id: string; revenue: number; users: number }) => {
       queryClient.setQueryData<AnalyticsRow[]>(
         QueryKeys.AnalyticsTenant(tenantId),
-        (oldData) => {
-          if (!oldData) return oldData
-
-          return oldData.map((row) =>
-            row.id === updatedRow.id
-              ? { ...row, revenue: updatedRow.revenue, users: updatedRow.users }
-              : row,
+        (old) => {
+          if (!old) return old
+          return old.map((row) =>
+            row.id === update.id ? { ...row, ...update } : row,
           )
         },
       )
@@ -45,5 +44,5 @@ export const useAnalyticsData = (tenantId: string) => {
     [queryClient, tenantId],
   )
 
-  return { ...query, patchRowData }
+  return { ...query, patchRow }
 }

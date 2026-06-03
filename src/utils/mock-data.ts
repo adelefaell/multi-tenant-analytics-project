@@ -1,6 +1,6 @@
 import type { AnalyticsRow } from "../types"
 
-const REGIONS: AnalyticsRow["region"][] = ["US", "EU", "APAC", "LATAM"]
+export const REGIONS: AnalyticsRow["region"][] = ["US", "EU", "APAC", "LATAM"]
 const COMPANY_SUFFIXES = ["Corp", "Inc", "Group", "LLC", "Solutions"]
 const FIRST_NAMES = [
   "Acme",
