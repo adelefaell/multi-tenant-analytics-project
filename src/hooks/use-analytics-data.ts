@@ -12,11 +12,20 @@ function fetchAnalytics(
   signal: AbortSignal,
 ): Promise<AnalyticsRow[]> {
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => resolve(generateMockData(10000)), 1200)
-    signal.addEventListener("abort", () => {
+    if (signal.aborted) {
+      return reject(new DOMException("Aborted", "AbortError"))
+    }
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", onAbort) // Clean up listener on success
+      resolve(generateMockData(10000))
+    }, 1200)
+
+    function onAbort() {
       clearTimeout(timer)
       reject(new DOMException("Aborted", "AbortError"))
-    })
+    }
+
+    signal.addEventListener("abort", onAbort)
   })
 }
 
