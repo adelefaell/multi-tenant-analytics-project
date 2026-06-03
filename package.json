@@ -14,7 +14,6 @@
     "lint:fix-unsafe": "biome check --write --unsafe"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.3.0",
     "@tanstack/react-query": "^5.100.14",
     "@tanstack/react-query-devtools": "^5.100.14",
     "@tanstack/react-table": "^8.21.3",
@@ -25,6 +24,7 @@
     "tailwindcss": "^4.3.0"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.0",
     "@babel/core": "^7.29.0",
     "@biomejs/biome": "^2.4.16",
     "@rolldown/plugin-babel": "^0.2.3",
