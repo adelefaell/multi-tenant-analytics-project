@@ -1,9 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
-import { BrowserRouter, Route, Routes } from "react-router"
 
-import Home from "./pages/home"
-import { Href } from "./utils/href"
+import Dashboard from "./pages/dashboard"
 
 // Create a client
 const queryClient = new QueryClient()
@@ -11,11 +9,7 @@ const queryClient = new QueryClient()
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <Routes>
-          <Route path={Href.home()} element={<Home />} />
-        </Routes>
-      </BrowserRouter>
+      <Dashboard />
 
       <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>

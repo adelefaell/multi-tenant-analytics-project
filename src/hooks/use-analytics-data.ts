@@ -6,7 +6,7 @@ import { generateMockData } from "../utils/mock-data"
 import { QueryKeys } from "../utils/query-keys"
 
 // Simulates a slow network fetch with abort support
-// _tenantId would be used to build the real API URL (e.g. /api/${_tenantId}/analytics)
+// _tenantId would be used to build the real API URL example /api/${_tenantId}/analytics
 function fetchAnalytics(
   _tenantId: string,
   signal: AbortSignal,

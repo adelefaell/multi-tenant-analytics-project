@@ -35,6 +35,7 @@ export function useAnalyticsWebSocket({ tenantId, onMessage }: Options) {
       }
 
       const failed = Math.random() < 0.15
+      // const failed = window.__SIMULATE_WS_DROP ?? false
 
       if (failed) {
         setStatus("disconnected")
