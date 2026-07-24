@@ -7,6 +7,7 @@ import path from "node:path"
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/multi-tenant-analytics-project/',
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] }),

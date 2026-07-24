@@ -26,3 +26,5 @@ pnpm dev
 - [https://www.linkedin.com/in/adell-fael/](https://www.linkedin.com/in/adell-fael/)
 - [https://adelfael.vercel.app/](https://adelfael.vercel.app/)
 
+
+**Live preview:** https://adelefaell.github.io/multi-tenant-analytics-project/
